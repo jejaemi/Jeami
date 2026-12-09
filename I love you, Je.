@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f5d9dc;
+  --cream: #fff8f0;
+  --red: #873c4b;
+  --dark: #65313d;
+  --soft: #bd858c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 20px;
+  position: relative;
+}
+
+.decor {
+  position: absolute;
+  color: var(--soft);
+  font-size: 25px;
+  opacity: .65;
+}
+
+.d1 { top: 10%; left: 10%; transform: rotate(-20deg); }
+.d2 { top: 18%; right: 10%; transform: rotate(20deg); }
+.d3 { bottom: 13%; left: 12%; }
+.d4 { bottom: 17%; right: 12%; }
+
+.small-title {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--soft);
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 9vw, 55px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+h1 span {
+  color: var(--red);
+  font-style: italic;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #a67c7d;
+  margin-top: 16px;
+  line-height: 1.8;
+}
+
+.ribbon {
+  font-size: 75px;
+  margin: 25px 0 10px;
+  animation: float 2.5s ease-in-out infinite;
+  cursor: pointer;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.main-btn {
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 28px;
+  margin-top: 28px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 5px 15px #873c4b25;
+}
+
+.main-btn:hover {
+  background: var(--dark);
+  transform: translateY(-3px);
+}
+
+.note {
+  font-size: 11px;
+  color: #bd9292;
+  margin-top: 18px;
+}
+
+/* SNOW */
+
+.snow {
+  position: fixed;
+  top: -15px;
+  color: white;
+  font-size: 14px;
+  pointer-events: none;
+  z-index: 10;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* LETTER */
+
+#letterPage {
+  display: none;
+  padding: 65px 20px;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.letter-card {
+  width: 100%;
+  max-width: 430px;
+  background: #fffdf9;
+  border: 1px solid #f0d9d8;
+  border-radius: 8px;
+  padding: 35px 27px;
+  box-shadow: 0 12px 35px #a56e6e18;
+  position: relative;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-top {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--soft);
+  margin-bottom: 20px;
+}
+
+.letter-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.letter-card h2 span {
+  color: var(--red);
+  font-style: italic;
+}
+
+.letter-text {
+  font-size: 13px;
+  line-height: 2;
+  color: #815b5d;
+  text-align: left;
+}
+
+.letter-text p {
+  margin-bottom: 16px;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-style: italic;
+  text-align: right;
+  margin-top: 25px;
+  color: var(--red);
+}
+
+.heart {
+  text-align: center;
+  font-size: 22px;
+  margin-top: 20px;
+}
+
+/* SURPRISE */
+
+#surprisePage {
+  display: none;
+  min-height: 100vh;
+  padding: 30px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.surprise-card {
+  background: #fffdf9;
+  padding: 40px 25px;
+  max-width: 370px;
+  width: 100%;
+  border: 1px solid #f0d9d8;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px #a56e6e15;
+  animation: appear .7s ease;
+}
+
+.surprise-card .big-heart {
+  font-size: 65px;
+  margin-bottom: 20px;
+}
+
+.surprise-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.surprise-card p {
+  font-size: 13px;
+  line-height: 2;
+  color: #815b5d;
+}
+
+/* FOOTER */
+
+footer {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #bd9292;
+  margin-top: 30px;
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+  .letter-card {
+    padding: 30px 22px;
+  }
+
+  .decor {
+    font-size: 19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING PAGE -->
+
+<section class="container" id="home">
+
+  <div class="decor d1">🎀</div>
+  <div class="decor d2">♡</div>
+  <div class="decor d3">✧</div>
+  <div class="decor d4">❄</div>
+
+  <p class="small-title">
+    DECEMBER 25 · A LITTLE CHRISTMAS SURPRISE
+  </p>
+
+  <h1>
+    Merry Christmas,<br>
+    <span>my baby.</span>
+  </h1>
+
+  <p class="subtitle">
+    I made a little something for you.<br>
+    Nothing fancy, just a tiny piece of my heart.
+  </p>
+
+  <div class="ribbon" onclick="openLetter()">🎁</div>
+
+  <p style="font-size:12px;color:#b68a8e;">
+    a little gift, just for you ♡
+  </p>
+
+  <button class="main-btn" onclick="openLetter()">
+    OPEN YOUR GIFT 
+  </button>
+
+  <p class="note">
+    P.S. I hope you like it, baby.
+  </p>
+
+  <footer>MADE WITH LOVE · CHRISTMAS 2026</footer>
+
+</section>
+
+
+<!-- LOVE LETTER PAGE -->
+
+<section id="letterPage">
+
+  <div class="letter-card">
+
+    <p class="letter-top">A CHRISTMAS LETTER </p>
+
+    <h2>Dear <span>baby,</span></h2>
+
+    <div class="letter-text">
+
+      <p>
+        Merry Christmas, baby!!
+        🎄
+      </p>
+
+      <p>
+        Sooo, here's your little Christmas gift!
+        I know it's not much, but I really wanted
+        to make something special just for you.
+      </p>
+
+      <p>
+        Honestly, having you in my life is already
+        one of the sweetest things ever. Thank you
+        for all the random talks, silly moments,
+        little laughs, and everything we've shared.
+      </p>
+
+      <p>
+        I hope this Christmas treats you kindly.
+        I hope you get everything you've been
+        wishing for, and I hope life gives you
+        a million reasons to smile.
+      </p>
+
+      <p>
+        I also hope we get to make more memories
+        together, celebrate more special days,
+        annoy each other a little (okay, maybe a lot),
+        and spend many more Christmases side by side.
+      </p>
+
+      <p>
+        No matter how many Christmas lights
+        shine tonight, you'll always be one of
+        my favorite little reasons to smile.
+      </p>
+
+      <p>
+        I'm really glad it's you, baby.
+        Always have been, and hopefully,
+        for many more Christmases to come.
+      </p>
+
+    </div>
+
+    <div class="signature">
+      With all my love, ♡
+    </div>
+
+    <div class="heart">🎀 🤍 🎀</div>
+
+  </div>
+
+  <button class="main-btn" onclick="openSurprise()">
+    ONE LAST THING... 
+  </button>
+
+  <footer>JUST FOR YOU, MY LOVE.</footer>
+
+</section>
+
+
+<!-- FINAL SURPRISE PAGE -->
+
+<section id="surprisePage">
+
+  <div class="surprise-card">
+
+    <div class="big-heart">💌</div>
+
+    <p class="small-title">ONE LAST LITTLE MESSAGE</p>
+
+    <h2>Hey, baby...</h2>
+
+    <p>
+      If I could ask for one more gift this Christmas,
+      it'd be more time with you.
+    </p>
+
+    <br>
+
+    <p>
+      More random days, more stupid jokes,
+      more little moments, and more memories
+      that we'll look back on someday.
+    </p>
+
+    <br>
+
+    <p>
+      See you in our next Christmas, love.
+      And the Christmas after that, too.
+    </p>
+
+    <br>
+
+    <h2 style="color:#873c4b;font-style:italic;">
+      I love you. 
+    </h2>
+
+    <div style="font-size:30px;margin-top:20px;">
+      🎄  ❄️
+    </div>
+
+  </div>
+
+  <button class="main-btn" onclick="goHome()">
+    READ IT AGAIN 
+  </button>
+
+  <footer>END OF YOUR LITTLE CHRISTMAS GIFT</footer>
+
+</section>
+
+
+<script>
+
+// CREATE FALLING SNOW
+
+for (let i = 0; i < 35; i++) {
+  const snow = document.createElement("div");
+
+  snow.className = "snow";
+  snow.innerHTML = Math.random() > 0.5 ? "❄" : "✧";
+
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration =
+    (4 + Math.random() * 6) + "s";
+  snow.style.animationDelay =
+    Math.random() * 6 + "s";
+  snow.style.opacity = Math.random();
+  snow.style.fontSize =
+    (8 + Math.random() * 12) + "px";
+
+  document.body.appendChild(snow);
+}
+
+
+// NAVIGATION
+
+function openLetter() {
+  document.getElementById("home").style.display = "none";
+
+  document.getElementById("letterPage").style.display = "flex";
+
+  window.scrollTo(0, 0);
+}
+
+function openSurprise() {
+  document.getElementById("letterPage").style.display = "none";
+
+  document.getElementById("surprisePage").style.display = "flex";
+
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  document.getElementById("surprisePage").style.display = "none";
+
+  document.getElementById("home").style.display = "flex";
+
+  window.scrollTo(0, 0);
+}
+
+</script>
+
+</body>
+</html>
